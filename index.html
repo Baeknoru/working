@@ -1,0 +1,871 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>황찬우 ♥ 김문기</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    :root{
+      --bg:#141414;
+      --card:#1f1f1f;
+      --text:#ffffff;
+      --sub:#b3b3b3;
+      --red:#E50914;
+      --line:#2b2b2b;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Pretendard', sans-serif;
+      overflow-x:hidden;
+      line-height:1.6;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    /* NAV */
+
+    .nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:100;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:22px 24px;
+      background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.8),
+        transparent
+      );
+    }
+
+    .logo{
+      color:var(--red);
+      font-size:26px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .nav-date{
+      color:#fff;
+      font-size:14px;
+      opacity:0.85;
+    }
+
+    /* HERO */
+
+    .hero{
+      position:relative;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+    }
+
+    .hero img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(
+          to top,
+          #141414 5%,
+          rgba(20,20,20,0.3) 40%,
+          rgba(20,20,20,0.2) 100%
+        );
+    }
+
+    .hero-content{
+      position:absolute;
+      left:24px;
+      bottom:120px;
+      z-index:2;
+      width:calc(100% - 48px);
+    }
+
+    .tag{
+      color:#fff;
+      font-size:13px;
+      letter-spacing:3px;
+      margin-bottom:14px;
+      opacity:0.8;
+    }
+
+    .title{
+      font-size:52px;
+      font-weight:700;
+      line-height:1.1;
+      margin-bottom:18px;
+    }
+
+    .meta{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .badge{
+      background:var(--red);
+      padding:4px 8px;
+      border-radius:4px;
+      font-size:12px;
+      font-weight:600;
+    }
+
+    .meta-text{
+      font-size:14px;
+      color:#ddd;
+    }
+
+    .description{
+      color:#d2d2d2;
+      font-size:15px;
+      line-height:1.8;
+      max-width:500px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:12px;
+      margin-top:28px;
+      flex-wrap:wrap;
+    }
+
+    .play-btn{
+      height:44px;
+      padding:0 28px;
+      border:none;
+      border-radius:4px;
+      background:white;
+      color:black;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .info-btn{
+      height:44px;
+      padding:0 28px;
+      border:none;
+      border-radius:4px;
+      background:rgba(109,109,110,0.7);
+      color:white;
+      font-size:15px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:40px 24px 10px;
+    }
+
+    .section-title{
+      font-size:24px;
+      font-weight:700;
+      margin-bottom:22px;
+    }
+
+    /* CALENDAR */
+
+    .calendar{
+      background:var(--card);
+      border-radius:10px;
+      overflow:hidden;
+      border:1px solid var(--line);
+    }
+
+    .calendar-header{
+      background:var(--red);
+      padding:18px;
+      text-align:center;
+      font-size:20px;
+      font-weight:700;
+    }
+
+    .weekdays{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      text-align:center;
+      background:#181818;
+      padding:14px 0;
+      font-size:13px;
+      color:#999;
+    }
+
+    .days{
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:1px;
+      background:#2a2a2a;
+    }
+
+    .day{
+      background:#1b1b1b;
+      min-height:60px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      color:#ddd;
+      position:relative;
+    }
+
+    .wedding-day{
+      background:var(--red);
+      color:white;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .wedding-day::after{
+      content:'💍';
+      position:absolute;
+      bottom:5px;
+      font-size:12px;
+    }
+
+    /* DDAY */
+
+    .dday-box{
+      background:linear-gradient(
+        135deg,
+        #1f1f1f,
+        #2a2a2a
+      );
+
+      border-radius:12px;
+      padding:40px 24px;
+      text-align:center;
+      border:1px solid #2d2d2d;
+    }
+
+    .dday-title{
+      color:#aaa;
+      margin-bottom:16px;
+      font-size:15px;
+    }
+
+    .dday{
+      font-size:64px;
+      font-weight:700;
+      color:var(--red);
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .gallery img{
+      border-radius:6px;
+      height:260px;
+      object-fit:cover;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+    }
+
+    /* INFO */
+
+    .info-card{
+      background:var(--card);
+      border-radius:10px;
+      padding:28px;
+      border:1px solid var(--line);
+      margin-bottom:18px;
+    }
+
+    .label{
+      color:#999;
+      font-size:13px;
+      margin-bottom:8px;
+    }
+
+    .value{
+      font-size:17px;
+      font-weight:600;
+      line-height:1.7;
+    }
+
+    iframe{
+      width:100%;
+      height:320px;
+      border:none;
+      border-radius:10px;
+      margin-top:18px;
+    }
+
+    /* TRANSPORT */
+
+    .transport{
+      margin-top:24px;
+      display:grid;
+      gap:14px;
+    }
+
+    .transport-item{
+      background:#1d1d1d;
+      border:1px solid #2a2a2a;
+      border-radius:10px;
+      padding:22px;
+    }
+
+    .transport-title{
+      font-size:16px;
+      font-weight:700;
+      margin-bottom:10px;
+      color:white;
+    }
+
+    .transport-text{
+      color:#bbb;
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    /* ACCOUNT */
+
+    .account{
+      background:var(--card);
+      border-radius:10px;
+      padding:24px;
+      border:1px solid var(--line);
+      margin-bottom:16px;
+    }
+
+    .account-name{
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .account-number{
+      color:#bbb;
+      margin-bottom:18px;
+      font-size:15px;
+    }
+
+    .copy-btn{
+      width:160px;
+      height:42px;
+      border:none;
+      border-radius:4px;
+      background:var(--red);
+      color:white;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:80px 24px 120px;
+      text-align:center;
+      color:#777;
+      font-size:14px;
+    }
+
+    /* BOTTOM BAR */
+
+    .bottom-bar{
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      background:#0f0f0f;
+      border-top:1px solid #222;
+      display:flex;
+      justify-content:space-around;
+      padding:14px 0;
+      z-index:999;
+    }
+
+    .bottom-btn{
+      background:none;
+      border:none;
+      color:white;
+      font-size:13px;
+      cursor:pointer;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .title{
+        font-size:38px;
+      }
+
+      .gallery{
+        grid-template-columns:1fr;
+      }
+
+      .gallery img{
+        height:320px;
+      }
+
+      .dday{
+        font-size:44px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+
+  <div class="nav">
+
+    <div class="logo">
+      NETFLIX
+    </div>
+
+    <div class="nav-date">
+      2024.11.16
+    </div>
+
+  </div>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <img src="사진2.jpg" alt="메인">
+
+    <div class="hero-content">
+
+      <div class="tag">
+        WEDDING SERIES
+      </div>
+
+      <div class="title">
+        황찬우<br>
+        김문기
+      </div>
+
+      <div class="meta">
+
+        <div class="badge">
+          NEW
+        </div>
+
+        <div class="meta-text">
+          2024년 11월 16일 공개
+        </div>
+
+        <div class="meta-text">
+          로맨스 · 평생시즌
+        </div>
+
+      </div>
+
+      <div class="description">
+
+        서로 다른 두 사람이 만나<br>
+        평생이라는 하나의 이야기를 시작합니다.<br><br>
+
+        가장 행복한 순간에<br>
+        소중한 여러분을 초대합니다.
+
+      </div>
+
+      <div class="hero-buttons">
+
+        <button
+          class="play-btn"
+          onclick="document.getElementById('location').scrollIntoView()">
+
+          ▶ 예식장 보기
+
+        </button>
+
+        <button
+          class="info-btn"
+          onclick="document.getElementById('account').scrollIntoView()">
+
+          + 마음 전하기
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CALENDAR -->
+
+  <section>
+
+    <div class="section-title">
+      공개 일정
+    </div>
+
+    <div class="calendar">
+
+      <div class="calendar-header">
+        2024년 11월
+      </div>
+
+      <div class="weekdays">
+        <div>일</div>
+        <div>월</div>
+        <div>화</div>
+        <div>수</div>
+        <div>목</div>
+        <div>금</div>
+        <div>토</div>
+      </div>
+
+      <div class="days">
+
+        <div class="day"></div>
+        <div class="day"></div>
+        <div class="day"></div>
+        <div class="day"></div>
+        <div class="day"></div>
+
+        <div class="day">1</div>
+        <div class="day">2</div>
+
+        <div class="day">3</div>
+        <div class="day">4</div>
+        <div class="day">5</div>
+        <div class="day">6</div>
+        <div class="day">7</div>
+        <div class="day">8</div>
+        <div class="day">9</div>
+
+        <div class="day">10</div>
+        <div class="day">11</div>
+        <div class="day">12</div>
+        <div class="day">13</div>
+        <div class="day">14</div>
+        <div class="day">15</div>
+
+        <div class="day wedding-day">
+          16
+        </div>
+
+        <div class="day">17</div>
+        <div class="day">18</div>
+        <div class="day">19</div>
+        <div class="day">20</div>
+        <div class="day">21</div>
+        <div class="day">22</div>
+        <div class="day">23</div>
+
+        <div class="day">24</div>
+        <div class="day">25</div>
+        <div class="day">26</div>
+        <div class="day">27</div>
+        <div class="day">28</div>
+        <div class="day">29</div>
+        <div class="day">30</div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DDAY -->
+
+  <section>
+
+    <div class="section-title">
+      Coming Soon
+    </div>
+
+    <div class="dday-box">
+
+      <div class="dday-title">
+        황찬우 ♥ 김문기 Wedding Day
+      </div>
+
+      <div
+        class="dday"
+        id="dday">
+
+        D-DAY
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section>
+
+    <div class="section-title">
+      Preview Photos
+    </div>
+
+    <div class="gallery">
+
+      <img src="사진10.jpg">
+      <img src="사진11.jpg">
+      <img src="사진20.jpg">
+      <img src="사진2.jpg">
+
+    </div>
+
+  </section>
+
+  <!-- LOCATION -->
+
+  <section id="location">
+
+    <div class="section-title">
+      Location
+    </div>
+
+    <div class="info-card">
+
+      <div class="label">
+        예식 장소
+      </div>
+
+      <div class="value">
+        서울 반포 플로팅아일랜드<br>
+        2024년 11월 16일 토요일 오후 3시 30분
+      </div>
+
+      <iframe
+        src="https://maps.google.com/maps?q=%ED%94%8C%EB%A1%9C%ED%8C%85%EC%95%84%EC%9D%BC%EB%9E%9C%EB%93%9C&t=&z=15&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+
+      <!-- 교통 -->
+
+      <div class="transport">
+
+        <div class="transport-item">
+
+          <div class="transport-title">
+            🚇 지하철
+          </div>
+
+          <div class="transport-text">
+
+            3·7·9호선 고속터미널역<br>
+            8-1번 출구 도보 약 10분
+
+          </div>
+
+        </div>
+
+        <div class="transport-item">
+
+          <div class="transport-title">
+            🚌 버스
+          </div>
+
+          <div class="transport-text">
+
+            세빛섬 / 반포한강공원 정류장 하차<br>
+            간선 740, 405, 143<br>
+            지선 5413
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACCOUNT -->
+
+  <section id="account">
+
+    <div class="section-title">
+      Gift Account
+    </div>
+
+    <div class="account">
+
+      <div class="account-name">
+        신랑 황찬우
+      </div>
+
+      <div
+        class="account-number"
+        id="groom">
+
+        초등은행 111123456789
+
+      </div>
+
+      <button
+        class="copy-btn"
+        onclick="copyText('groom')">
+
+        계좌번호 복사
+
+      </button>
+
+    </div>
+
+    <div class="account">
+
+      <div class="account-name">
+        신부 김문기
+      </div>
+
+      <div
+        class="account-number"
+        id="bride">
+
+        천문은행 12345677899
+
+      </div>
+
+      <button
+        class="copy-btn"
+        onclick="copyText('bride')">
+
+        계좌번호 복사
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    황찬우 ♥ 김문기<br>
+    Wedding Invitation
+
+  </footer>
+
+  <!-- BOTTOM -->
+
+  <div class="bottom-bar">
+
+    <button
+      class="bottom-btn"
+      onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+      홈
+
+    </button>
+
+    <button
+      class="bottom-btn"
+      onclick="document.getElementById('location').scrollIntoView()">
+
+      장소
+
+    </button>
+
+    <button
+      class="bottom-btn"
+      onclick="document.getElementById('account').scrollIntoView()">
+
+      계좌
+
+    </button>
+
+  </div>
+
+  <script>
+
+    /* DDAY */
+
+    function updateDday(){
+
+      const wedding =
+        new Date("2024-11-16T15:30:00");
+
+      const now = new Date();
+
+      const diff = wedding - now;
+
+      const el =
+        document.getElementById("dday");
+
+      if(diff > 0){
+
+        const days =
+          Math.ceil(
+            diff / (1000*60*60*24)
+          );
+
+        el.innerText = `D-${days}`;
+
+      }else{
+
+        el.innerText =
+          "NOW STREAMING";
+
+      }
+
+    }
+
+    updateDday();
+
+    /* COPY */
+
+    function copyText(id){
+
+      const text =
+        document.getElementById(id).innerText;
+
+      navigator.clipboard.writeText(text);
+
+      alert("계좌번호가 복사되었습니다.");
+
+    }
+
+  </script>
+
+</body>
+</html>
+```
